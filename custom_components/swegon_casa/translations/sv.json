@@ -1,0 +1,30 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Anslut till Swegon Casa Smart Access",
+        "description": "Ange adress och inloggningsuppgifter för din Smart Access-modul.",
+        "data": {
+          "host": "IP-adress eller värdnamn",
+          "username": "Användarnamn",
+          "password": "Lösenord"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Inloggningen misslyckades",
+      "cannot_connect": "Det gick inte att ansluta"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Uppdateringsintervall",
+        "description": "Välj hur ofta data ska hämtas från enheten (15–3600 sekunder).",
+        "data": {
+          "update_interval": "Uppdateringsintervall (sekunder)"
+        }
+      }
+    }
+  }
+}

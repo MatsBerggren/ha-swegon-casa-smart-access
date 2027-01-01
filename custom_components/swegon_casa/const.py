@@ -4,6 +4,10 @@ from enum import StrEnum
 from typing import Any
 
 DOMAIN = "swegon_casa"
+CONF_UPDATE_INTERVAL = "update_interval"
+DEFAULT_UPDATE_INTERVAL = 30
+MIN_UPDATE_INTERVAL = 15
+MAX_UPDATE_INTERVAL = 3600
 
 ID_TEMPERATURE_SUPPLY = "17"
 ID_TEMPERATURE_ROOM = "18"

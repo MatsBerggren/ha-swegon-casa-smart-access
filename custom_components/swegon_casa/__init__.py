@@ -9,7 +9,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .client import SwegonCasaClient
-from .const import DOMAIN
+from .const import CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL, DOMAIN
 
 _LOGGER: logging.Logger = logging.getLogger(__name__)
 
@@ -39,6 +39,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     hass.data[DOMAIN][entry.entry_id] = {
         "client": client,
     }
+    entry.async_on_unload(entry.add_update_listener(_async_options_updated))
+    update_interval = entry.options.get(CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL)
 
     # Read once before forwarding the platforms so the entities have values as
     # soon as they are created instead of staying empty until the first poll.
@@ -55,6 +57,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     async def async_fetch_data() -> None:
         """Fetch data from device periodically."""
         while True:
+            await asyncio.sleep(update_interval)
             try:
                 data = await client.fetch_data()
                 if data:
@@ -65,13 +68,16 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             except Exception as err:
                 _LOGGER.error("Error fetching data: %s", err)
 
-            await asyncio.sleep(30)
-
     hass.data[DOMAIN][entry.entry_id]["update_task"] = hass.async_create_task(
         async_fetch_data()
     )
 
     return True
+
+
+async def _async_options_updated(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Apply changed options by reloading the integration."""
+    await hass.config_entries.async_reload(entry.entry_id)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:

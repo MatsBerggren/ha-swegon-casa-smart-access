@@ -5,13 +5,26 @@
         "title": "Connect to Swegon Casa Smart Access Module",
         "description": "Enter your Swegon Casa Smart Access Module credentials",
         "data": {
-          "username": "Email",
+          "host": "IP address or host name",
+          "username": "Username",
           "password": "Password"
         }
       }
     },
     "error": {
-      "invalid_auth": "Invalid credentials"
+      "invalid_auth": "Invalid credentials",
+      "cannot_connect": "Could not connect"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Update interval",
+        "description": "Choose how often to read data from the device (15–3600 seconds).",
+        "data": {
+          "update_interval": "Update interval (seconds)"
+        }
+      }
     }
   }
 }
