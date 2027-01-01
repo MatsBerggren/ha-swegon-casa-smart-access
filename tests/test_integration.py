@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 import aiohttp
+import pytest
 from dotenv import load_dotenv
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
@@ -19,6 +20,16 @@ _LOGGER = logging.getLogger(__name__)
 
 env_path = Path(__file__).parent / ".env"
 load_dotenv(env_path)
+
+# These tests connect to a real device and change its settings. Only run them
+# when explicitly enabled and all connection details have been supplied.
+DEVICE_TESTS_ENABLED = os.getenv("SWEGON_RUN_DEVICE_TESTS") == "1" and all(
+    os.getenv(key) for key in ("SWEGON_HOST", "SWEGON_USERNAME", "SWEGON_PASSWORD")
+)
+pytestmark = pytest.mark.skipif(
+    not DEVICE_TESTS_ENABLED,
+    reason="Physical device tests require explicit opt-in and connection details",
+)
 
 SWEGON_HOST = os.getenv("SWEGON_HOST", "172.23.13.103")
 SWEGON_USERNAME = os.getenv("SWEGON_USERNAME", "service")
@@ -322,5 +333,7 @@ async def main():
 
 
 if __name__ == "__main__":
+    if not DEVICE_TESTS_ENABLED:
+        sys.exit("Physical device tests require explicit opt-in and connection details")
     success = asyncio.run(main())
     sys.exit(0 if success else 1)

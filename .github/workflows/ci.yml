@@ -41,7 +41,7 @@ jobs:
 
   tests:
     runs-on: ubuntu-latest
-    
+
     steps:
     - uses: actions/checkout@v4
 
@@ -58,4 +58,3 @@ jobs:
 
     - name: Run pytest
       run: uv run pytest tests/ -v --cov=custom_components.swegon_casa --cov-report=xml
-      continue-on-error: true
