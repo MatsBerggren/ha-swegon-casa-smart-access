@@ -9,7 +9,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .client import SwegonCasaClient
 from .const import DOMAIN
-from .lib import ClimateModes, SwegonObjectId
+from .lib import ClimateModes, SwegonObjectId, get_device_info
 
 
 async def async_setup_entry(
@@ -42,6 +42,7 @@ class SwegonCasaClimate(ClimateEntity):
         """Initialize the climate entity."""
         self.hass = hass
         self.client = client
+        self._attr_device_info = get_device_info(client.host)
         self._attr_unique_id = f"{DOMAIN}_{entry_id}_climate"
         self._attr_name = "Climate"
 

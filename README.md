@@ -20,7 +20,7 @@ A Home Assistant integration for locally controlling and monitoring Swegon Casa 
 - Fan speed monitoring (supply and exhaust)
 - Boost countdown tracking
 
-The integration performs an initial data read during setup, so supported sensor values populate as soon as the entities are added. It then refreshes the values every 30 seconds.
+All entities are grouped under one **Swegon Casa** device. The integration performs an initial data read during setup, so supported sensor values populate as soon as the entities are added, then refreshes them every 30 seconds.
 
 **Controls**
 - Auto humidity control mode selection
@@ -126,7 +126,7 @@ Apache License
 
 For issues, feature requests, or questions:
 - [GitHub Issues](https://github.com/MatsBerggren/ha-swegon-casa-smart-access/issues)
-- Documentation: [Integration Guide](./custom_components/swegon_casa/README.md)
+- Setup and feature details are documented on this page.
 
 ---
 

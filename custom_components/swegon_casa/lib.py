@@ -2,6 +2,20 @@
 
 from enum import StrEnum
 
+from homeassistant.helpers.device_registry import DeviceInfo
+
+from .const import DOMAIN
+
+
+def get_device_info(host: str) -> DeviceInfo:
+    """Return shared device metadata for the ventilation unit."""
+    return DeviceInfo(
+        identifiers={(DOMAIN, host)},
+        manufacturer="Swegon",
+        model="Casa Smart Access",
+        name="Swegon Casa",
+    )
+
 
 class MeasurementType(StrEnum):
     """Measurement types."""

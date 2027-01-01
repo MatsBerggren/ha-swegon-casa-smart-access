@@ -14,6 +14,7 @@ from .const import (
     MODE_MAPPINGS,
     SENSOR_CONFIG,
 )
+from .lib import get_device_info
 
 
 async def async_setup_entry(
@@ -55,6 +56,7 @@ class SwegonCasaSensor(SensorEntity):
     ) -> None:
         """Initialize the sensor entity."""
         self.client = client
+        self._attr_device_info = get_device_info(client.host)
         self.hass = hass
         self.sensor_id = sensor_id
         self._attr_name = config["name"]

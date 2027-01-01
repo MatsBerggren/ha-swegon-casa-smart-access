@@ -16,6 +16,7 @@ from .lib import (
     SummerNightCoolingModes,
     SwegonObjectId,
     TravelModes,
+    get_device_info,
 )
 
 
@@ -54,6 +55,7 @@ class SwegonCasaClimateSelect(SelectEntity):
         """Initialize the select entity."""
         self.hass = hass
         self.client = client
+        self._attr_device_info = get_device_info(client.host)
         self._attr_name = "Climate Mode"
         self._attr_unique_id = f"{DOMAIN}_{entry_id}_climate_mode"
         self._attr_current_option = ClimateModes.HOME
@@ -117,6 +119,7 @@ class SwegonCasaFireplaceModeSelect(SelectEntity):
         """Initialize the select entity."""
         self.hass = hass
         self.client = client
+        self._attr_device_info = get_device_info(client.host)
         self._attr_name = "Fireplace Mode"
         self._attr_unique_id = f"{DOMAIN}_{entry_id}_fireplace_mode"
         self._attr_current_option = FireplaceModes.OFF
@@ -181,6 +184,7 @@ class SwegonCasaTravelModeSelect(SelectEntity):
         """Initialize the select entity."""
         self.hass = hass
         self.client = client
+        self._attr_device_info = get_device_info(client.host)
         self._attr_name = "Travel Mode"
         self._attr_unique_id = f"{DOMAIN}_{entry_id}_travel_mode"
         self._attr_current_option = TravelModes.OFF
@@ -245,6 +249,7 @@ class SwegonCasaAutoHumidityControlSelect(SelectEntity):
         """Initialize the select entity."""
         self.hass = hass
         self.client = client
+        self._attr_device_info = get_device_info(client.host)
         self._attr_name = "Auto Humidity Control Mode"
         self._attr_unique_id = f"{DOMAIN}_{entry_id}_auto_humidity_control_mode"
         self._attr_current_option = AutoHumidityControlModes.OFF
@@ -310,6 +315,7 @@ class SwegonCasaSummerNightCoolingSelect(SelectEntity):
         """Initialize the select entity."""
         self.hass = hass
         self.client = client
+        self._attr_device_info = get_device_info(client.host)
         self._attr_name = "Summer Night Cooling Mode"
         self._attr_unique_id = f"{DOMAIN}_{entry_id}_summer_night_cooling_mode"
         self._attr_current_option = SummerNightCoolingModes.OFF

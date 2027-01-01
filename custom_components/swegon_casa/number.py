@@ -10,7 +10,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .client import SwegonCasaClient
 from .const import DOMAIN
-from .lib import SwegonObjectId
+from .lib import SwegonObjectId, get_device_info
 
 
 async def async_setup_entry(
@@ -45,6 +45,7 @@ class SwegonCasaSupplyTemperatureSetpoint(NumberEntity):
         """Initialize the number entity."""
         self.hass = hass
         self.client = client
+        self._attr_device_info = get_device_info(client.host)
         self._attr_name = "Supply Temperature Setpoint"
         self._attr_unique_id = f"{DOMAIN}_{entry_id}_supply_temperature_setpoint"
         self._attr_native_value = 20.0
