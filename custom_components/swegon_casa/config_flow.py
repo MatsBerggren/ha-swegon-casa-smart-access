@@ -30,14 +30,16 @@ STEP_USER_DATA_SCHEMA = vol.Schema(
 CONFIG_SCHEMA = vol.Schema({DOMAIN: vol.Schema({})}, extra=vol.ALLOW_EXTRA)
 
 
-class SwegonCasaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
+class SwegonCasaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
     """Handle a config flow for Swegon Casa."""
 
     domain = DOMAIN
     VERSION = 1
 
     @staticmethod
-    def async_get_options_flow(config_entry: config_entries.ConfigEntry):
+    def async_get_options_flow(
+        config_entry: config_entries.ConfigEntry,
+    ) -> config_entries.OptionsFlow:
         """Allow the polling interval to be changed after setup."""
         return SwegonCasaOptionsFlow(config_entry)
 

@@ -3,7 +3,7 @@ name = "ha-swegon-casa-smart-access"
 version = "1.0.0"
 description = "Home Assistant integration for Swegon Casa Smart Access Module"
 readme = "README.md"
-license = {text = "MIT"}
+license = {text = "Apache-2.0"}
 authors = [
     {name = "Simon Arledal (aka schar, tmschar)", email = "git@forskningochutveckling.se"}
 ]

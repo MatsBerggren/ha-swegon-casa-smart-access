@@ -1,133 +1,31 @@
-# Swegon Casa Home Assistant Integration
+# Swegon Casa Smart Access for Home Assistant
 
-[![GitHub Release](https://img.shields.io/github/release/MatsBerggren/ha-swegon-casa-smart-access?style=flat-square)](https://github.com/MatsBerggren/ha-swegon-casa-smart-access/releases)
-[![GitHub Downloads](https://img.shields.io/github/downloads/MatsBerggren/ha-swegon-casa-smart-access/total?style=flat-square)](https://github.com/MatsBerggren/ha-swegon-casa-smart-access)
-[![HACS Badge](https://img.shields.io/badge/HACS-default-41BDF5?style=flat-square)](https://github.com/hacs/integration)
+Monitor and control a Swegon Casa ventilation unit locally through its Smart Access module. The integration does not require the Swegon cloud.
 
-A Home Assistant integration for locally controlling and monitoring Swegon Casa ventilation units through the Smart Access module. This project is based on the upstream integration by [TMschar](https://github.com/TMschar/ha-swegon-casa-smart-access) and retains its Apache 2.0 license.
+This project is based on [TMschar/ha-swegon-casa-smart-access](https://github.com/TMschar/ha-swegon-casa-smart-access) and is distributed under the Apache 2.0 license.
 
 ## Features
 
-**HVAC Control**
-- Climate mode selection (Away, Home, Boost, Travel, Off, Fireplace)
-- Temperature setpoint adjustment
-- Travel mode with temperature drop control
-- Fireplace mode toggle
+- Temperature, humidity, fan speed and ventilation level sensors.
+- Current operating mode, fireplace and travel status, and boost countdown.
+- Controls for operating mode, fireplace, travel, humidity control, summer night cooling and supply temperature setpoint.
+- One Home Assistant device grouping the integration entities.
+- Configurable polling interval from 15 to 3,600 seconds, with a default of 30 seconds. Change it in the integration's configuration after setup.
 
-**Monitoring**
-- Supply, return, and outdoor temperature sensors
-- Humidity percentage and absolute humidity tracking
-- Fan speed monitoring (supply and exhaust)
-- Boost countdown tracking
-
-All entities are grouped under one **Swegon Casa** device. The integration performs an initial data read during setup. The update interval defaults to 30 seconds and can be changed to 15–3600 seconds under **Settings → Devices & services → Swegon Casa → Configure**.
-
-**Controls**
-- Auto humidity control mode selection
-- Summer night cooling mode
-- Humidity target adjustment
-- Cooling mode control
+The values available depend on the ventilation unit and its configuration.
 
 ## Installation
 
-### Via HACS (Recommended)
-1. Go to **Settings** → **Devices & Services** → **HACS**
-2. Click the **Explore & Download Repositories** button
-3. Search for "Swegon Casa Smart Access"
-4. Click **Download**
-5. Restart Home Assistant
+Add `https://github.com/MatsBerggren/ha-swegon-casa-smart-access` to Home Assistant Marketplace using **Add from link** and select **Install**. Restart Home Assistant when prompted. On older Home Assistant versions, add it as a custom integration repository in HACS.
 
-### Manual Installation
-1. Download the latest release from [GitHub Releases](https://github.com/MatsBerggren/ha-swegon-casa-smart-access/releases)
-2. Extract to `~/.homeassistant/custom_components/swegon_casa`
-3. Restart Home Assistant
+Alternatively, download the source archive of the [latest release](https://github.com/MatsBerggren/ha-swegon-casa-smart-access/releases) and copy its `custom_components/swegon_casa` directory to your Home Assistant configuration's `custom_components` directory, then restart Home Assistant.
 
-## Setup
+## Configuration
 
-1. Go to **Settings** → **Devices & Services** → **Create Integration**
-2. Search for "Swegon Casa Smart Access"
-3. Enter your Swegon Casa Smart Access credentials
-   You should have these from the package with the Smart Access Module, as a sticker
-4. Complete the setup
-
-## Supported Entities
-
-### Climate
-- Main HVAC entity with current temperature and mode control
-
-### Sensors
-- Supply, return, and outdoor temperatures
-- Humidity (% and g/m³)
-- Fan speeds and boost countdown
-
-### Selects
-- Climate mode
-- Auto humidity control
-- Cooling mode
-- Fireplace mode toggle
-- Travel mode toggle
-
-### Numbers
-- Temperature setpoint
-- Travel mode temperature drop
-
-## Requirements
-
-- Home Assistant 2023.12+
-- Python 3.11+
-- Swegon Casa Smart Access module with network connectivity
-
-It does not have to be connected to the cloud!
-
-## Troubleshooting
-
-**Integration fails to add:**
-- Verify credentials are correct
-- Verify the IP is correct (connect to it via web browser)
-
-**Entities not updating:**
-- Check Home Assistant logs
-- Verify device is still online
-- Restart the integration
-
-## Architecture
-
-The integration uses a clean async architecture:
-- `client.py`: HTTP/WebSocket client for Swegon API
-- `config_flow.py`: Setup wizard and authentication
-- `climate.py`: HVAC climate entity
-- `sensor.py`: Temperature and humidity sensors
-- `select.py`: Mode and control selections
-- `number.py`: Numeric controls (temperature setpoints)
-- `const.py`: Constants and mappings
-
-## Development
-
-### Setup Development Environment
-```bash
-uv sync --all-groups
-```
-
-### Run Quality Checks
-```bash
-bash lint.sh
-```
-
-### Run Tests
-```bash
-uv run pytest tests/
-```
-
-## License
-
-Apache License
+In **Settings > Devices & services**, add **Swegon Casa Smart Access** and enter the module's IP address or hostname, username and password. The credentials are provided with the Smart Access module.
 
 ## Support
 
-For issues, feature requests, or questions:
-- [GitHub Issues](https://github.com/MatsBerggren/ha-swegon-casa-smart-access/issues)
-- Setup and feature details are documented on this page.
+Report problems or request features in [GitHub Issues](https://github.com/MatsBerggren/ha-swegon-casa-smart-access/issues). Include the Home Assistant version and relevant logs, and remove credentials and private network details before sharing them.
 
----
-
-*This integration is not affiliated with Swegon or Home Assistant.*
+This project is not affiliated with Swegon or Home Assistant.
