@@ -1,0 +1,60 @@
+version = 1
+revision = 3
+requires-python = ">=3.11"
+resolution-markers = [
+    "python_full_version >= '3.14'",
+    "python_full_version >= '3.13.2' and python_full_version < '3.14'",
+    "python_full_version >= '3.13' and python_full_version < '3.13.2'",
+    "python_full_version == '3.12.*'",
+    "python_full_version < '3.12'",
+]
+
+[[package]]
+name = "acme"
+version = "2.8.0"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version < '3.12'",
+]
+dependencies = [
+    { name = "cryptography", version = "42.0.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "josepy", version = "2.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "pyopenssl", version = "24.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "pyrfc3339", marker = "python_full_version < '3.12'" },
+    { name = "pytz", marker = "python_full_version < '3.12'" },
+    { name = "requests", version = "2.31.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "setuptools", marker = "python_full_version < '3.12'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/5b/ed/b9a33ae79229fe0ab5602bf1f871805ac204a383f3986ebdfb750fcc34a9/acme-2.8.0.tar.gz", hash = "sha256:f1f700ce60d84512fcd19a887f03557fd58e861b3fa061861f90cb90fdbbf208", size = 91619, upload-time = "2023-12-05T23:18:41.423Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/12/36/af9fee16989b2ab43edd2c776dd4237151fe8fea6170ce506aa16e67fe7d/acme-2.8.0-py3-none-any.whl", hash = "sha256:0955694971d638a5797fa5cc17ef90ad92b070ca6a0bf32d377077781ba617c2", size = 95746, upload-time = "2023-12-05T23:18:06.995Z" },
+]
+
+[[package]]
+name = "acme"
+version = "3.0.1"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version == '3.12.*'",
+]
+dependencies = [
+    { name = "cryptography", version = "43.0.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.12.*'" },
+    { name = "josepy", version = "1.15.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.12.*'" },
+    { name = "pyopenssl", version = "24.2.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.12.*'" },
+    { name = "pyrfc3339", marker = "python_full_version == '3.12.*'" },
+    { name = "pytz", marker = "python_full_version == '3.12.*'" },
+    { name = "requests", version = "2.32.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3Ûµçkh‘éì¶»§q«^w\Ü[žCBƒB™œ›ÛHÛYX\ÜÚ\Ý[˜ÛÛ\Û™[Ë›[X™\ˆ[\Ü[X™\‘[]K[X™\“[ÙCB™œ›ÛHÛYX\ÜÚ\Ý[˜ÛÛ™šY×Ù[šY\È[\ÜÛÛ™šYÑ[žCB™œ›ÛHÛYX\ÜÚ\Ý[˜ÛÛœÝ[\Ü[š]Ù•[\\˜]\™CB™œ›ÛHÛYX\ÜÚ\Ý[˜ÛÜ™H[\ÜÛYP\ÜÚ\Ý[Ø[˜XÚÃB™œ›ÛHÛYX\ÜÚ\Ý[š[\œË™[]WÜ]›Ü›H[\ÜY[]Y\ÐØ[˜XÚÃBƒB™œ›ÛH˜ÛY[[\ÜÝÙYÛÛØ\ØPÛY[B™œ›ÛH˜ÛÛœÝ[\ÜÓPRSƒB™œ›ÛH›Xˆ[\ÜÝÙYÛÛ“Øš™XÝYBƒBƒB˜\Þ[˜ÈYˆ\Þ[˜×ÜÙ]\Ù[žJBˆ\ÜÎˆÛYP\ÜÚ\Ý[Bˆ[žNˆÛÛ™šYÑ[žKBˆ\Þ[˜×ØYÙ[]Y\ÎˆY[]Y\ÐØ[˜XÚËBŠHOˆ›Û™NƒBˆˆˆ”Ù]\ÝÙYÛÛˆØ\ØH[X™\ˆ]›Ü›KˆˆˆƒBˆ]HH\ÜË™]VÑÓPRS—VÙ[žK™[žWÚYCBˆÛY[ˆÝÙYÛÛØ\ØPÛY[H]VÈ˜ÛY[—CBƒBˆ[]HHÝÙYÛÛØ\ØTÝ\U[\\˜]\™TÙ]Ú[
+\ÜËÛY[[žK™[žWÚY
+CBˆ\Þ[˜×ØYÙ[]Y\ÊÙ[]WJCBƒBƒB˜Û\ÜÈÝÙYÛÛØ\ØTÝ\U[\\˜]\™TÙ]Ú[
+[X™\‘[]JNƒBˆˆˆ”ÝÙYÛÛˆØ\ØHÝ\H[\\˜]\™HÙ]Ú[[X™\‹ˆˆˆƒBƒBˆØ]—Ú\×Ù[]WÛ˜[YHHYCBˆØ]—Û[ÙHH[X™\“[ÙK“ÖBˆØ]—Û˜]]™WÛZ[—Ý˜[YHHMKŒBˆØ]—Û˜]]™WÛX^Ý˜[YHHÌŒBˆØ]—Û˜]]™WÜÝ\HCBˆØ]—Û˜]]™WÝ[š]ÛÙ—ÛYX\Ý\™[Y[H[š]Ù•[\\˜]\™KÑSÒUTÃBƒBˆYˆ×Ú[š]×ÊBˆÙ[‹Bˆ\ÜÎˆÛYP\ÜÚ\Ý[BˆÛY[ˆÝÙYÛÛØ\ØPÛY[Bˆ[žWÚYˆÝ‹Bˆ
+HOˆ›Û™NƒBˆˆˆ’[š]X[^™HH[X™\ˆ[]KˆˆˆƒBˆÙ[‹š\ÜÈH\ÜÃBˆÙ[‹˜ÛY[HÛY[BˆÙ[‹—Ø]—Û˜[YHH”Ý\H[\\˜]\™HÙ]Ú[ƒBˆÙ[‹—Ø]—Ý[š\]YWÚYHˆžÑÓPRSŸWÞÙ[žWÚYWÜÝ\WÝ[\\˜]\™WÜÙ]Ú[ƒBˆÙ[‹—Ø]—Û˜]]™WÝ˜[YHHŒŒBƒBˆ\Þ[˜ÈYˆ\Þ[˜×ØYYÝ×Ú\ÜÊÙ[ŠHOˆ›Û™NƒBˆˆˆ•Ú[ˆ[]H\ÈYYÈ\ÜËˆˆˆƒBˆÙ[‹˜\Þ[˜×ÛÛ—Ü™[[Ý™JBˆÙ[‹š\ÜË˜\Ë˜\Þ[˜×Û\Ý[ŠBˆˆžÑÓPRSŸWÙ]WÝ\]Y‹BˆÙ[‹—Ú[™WÙ]WÝ\]KBˆ
+CBˆ
+CBƒBˆØ[˜XÚÃBˆ\Þ[˜ÈYˆÚ[™WÙ]WÝ\]JÙ[‹]™[ˆ[žJHOˆ›Û™NƒBˆˆˆ’[™H]H\]H]™[ˆˆˆƒBˆ]HH]™[™]K™Ù]
+™]H‹ßJCBˆÙ]Ú[Ý[\H]K™Ù]
+ÝŠÝÙYÛÛ“Øš™XÝY”ÑUÒS•ÔÕTWÕSTTUT‘JJCBƒBˆYˆÙ]Ú[Ý[\\È›Ý›Û™NƒBˆÙ[‹—Ø]—Û˜]]™WÝ˜[YHH›Ø]
+Ù]Ú[Ý[\
+CBˆÙ[‹˜\Þ[˜×ÝÜš]WÚWÜÝ]J
+CBƒBˆ\Þ[˜ÈYˆ\Þ[˜×ÜÙ]Û˜]]™WÝ˜[YJÙ[‹˜[YNˆ›Ø]
+HOˆ›Û™NƒBˆˆˆ”Ù]H[\\˜]\™HÙ]Ú[ˆˆˆƒBˆ]ØZ]Ù[‹˜ÛY[œÙ]Ý˜[YJBˆÝŠÝÙYÛÛ“Øš™XÝY”ÑUÒS•ÔÕTWÕSTTUT‘JK[
+˜[YJCBˆ
+CB

@@ -1,0 +1,17 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Swegon Casa Smart Access Module",
+        "description": "Enter your Swegon Casa Smart Access Module credentials",
+        "data": {
+          "username": "Email",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid credentials"
+    }
+  }
+}
